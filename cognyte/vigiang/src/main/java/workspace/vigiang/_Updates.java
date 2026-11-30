@@ -6,7 +6,7 @@ public class _Updates {
         UpdateLaboratories.main(new String[] { });
         UpdateDatabases.main(new String[] { });
         UpdateSchemas.main(new String[] { });
-//        UpdateProjectsByVersion.main(new String[] { });
+        UpdateProjectsByVersion.main(new String[] { });
     }
 
 }

@@ -12,6 +12,7 @@ import static workspace.vigiang.service.EnvironmentService.validateProjectDirect
 public class UpdateProjectsByVersion {
 
     public static void main(String[] args) {
+        System.out.println("\n## START checking all projects by version\n");
         for (String version : EnvironmentService.getVersions()) {
             validateProjectDirectories(version);
             Path backendPath = EnvironmentService.getBackendPath(version);
@@ -38,6 +39,7 @@ public class UpdateProjectsByVersion {
         }
 
         UpdateMybatis.main(new String[]{});
+        System.out.println("## END checking all projects by version.");
     }
 
 }
