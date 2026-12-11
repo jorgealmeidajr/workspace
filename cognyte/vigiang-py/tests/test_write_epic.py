@@ -91,7 +91,10 @@ def test_issue_to_dict_handles_missing_fields():
 
 def test_build_epic_md():
     epic = issue_to_dict(make_issue("VRP-1", summary="Epic"), "https://jira.example")
-    child = issue_to_dict(make_issue("VRP-2", summary="Child", description="Details"), "https://jira.example")
+    child = issue_to_dict(
+        make_issue("VRP-2", summary="Child", description="Details", reporter=SimpleNamespace(displayName="Bob")),
+        "https://jira.example",
+    )
 
     md = build_epic_md(epic, [child])
 
@@ -99,6 +102,7 @@ def test_build_epic_md():
     assert "# Child issues (1)\n" in md
     assert "## [VRP-2] Child\n" in md
     assert "- Status" not in md
+    assert "- Reporter: Bob\n" in md
     assert "```\nDetails\n```\n" in md
     assert "_No description._" in md
 

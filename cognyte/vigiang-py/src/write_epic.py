@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 from jira import JIRA, JIRAError
 
 from shared import write_content
-from shared.environment import get_cognyte_path
+from shared.environment import get_vigia_ng2_path
 from write_jiras import connect_jira
 
 
@@ -90,7 +90,7 @@ def format_issue_md(issue: dict, heading: str) -> str:
         f"- URL: {issue['url']}\n",
         f"- Type: {issue['type']}\n",
         f"- Assignee: {issue['assignee']}\n",
-        f"- : {issue['reporter']}\n",
+        f"- Reporter: {issue['reporter']}\n",
         "\n",
         "**Description:**\n",
         "\n",
@@ -121,7 +121,7 @@ def main(version: str, epic_key: str) -> None:
     epic_key = epic_key.strip().upper()
     print(f"Starting to write epic {epic_key} (version {version})...")
 
-    version_dir = Path(get_cognyte_path()) / ".tasks" / version
+    version_dir = Path(get_vigia_ng2_path()) / version / '.tasks' / version
     if not version_dir.is_dir():
         raise FileNotFoundError(f"Version folder does not exist: {version_dir}")
 
@@ -155,7 +155,7 @@ def main(version: str, epic_key: str) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Write a Jira epic and its child issues to markdown.")
-    parser.add_argument("version", help="Version folder under .tasks (e.g. '3.3').")
+    parser.add_argument("version", help="Version folder under C:\\work\\vigiang2 (e.g. '3.3').")
     parser.add_argument("epic_key", help="Epic key (e.g. 'VRP-1234').")
     args = parser.parse_args()
     main(args.version, args.epic_key)
