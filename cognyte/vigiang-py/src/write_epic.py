@@ -18,6 +18,8 @@ IGNORED_USERS = (
     "Junior, Denis",
     "Pereira, Ariane",
     "Almeida, Bruno Garcia de",
+    "Igor José Melo",
+    "De Barcelos Martins, Rodrigo"
 )
 
 # "Epic Link" is used by Jira Server/Data Center; "parent" by newer Jira versions.
